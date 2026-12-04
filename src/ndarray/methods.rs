@@ -7,8 +7,7 @@ impl<'a, T: RawDataType> NdArray<'a, T> {
     /// Retrieves the single value contained within an ndarray with a singular element.
     ///
     /// # Panics
-    /// If the ndarray contains more than one element (i.e., it is not a scalar or an ndarray with a
-    /// single element)
+    /// If the ndarray is empty or contains more than one element
     ///
     /// # Example
     /// ```
@@ -24,7 +23,7 @@ impl<'a, T: RawDataType> NdArray<'a, T> {
     /// exactly one element. For arrays with multiple elements, consider using
     /// appropriate methods to access individual elements or slices safely.
     pub fn value(&self) -> T {
-        assert_eq!(self.size(), 1, "cannot get value of an ndarray with more than one element");
+        assert_eq!(self.size(), 1, "cannot get value of an ndarray unless it contains exactly one element");
         unsafe { self.ptr.read() }
     }
 
